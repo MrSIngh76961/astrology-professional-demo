@@ -62,62 +62,66 @@ export function DashboardOverviewPage() {
   return (
     <div className="space-y-6 animate-fade-up">
       {/* Hero Card */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#d8ad68]/30 bg-[#0d1526] p-6 sm:p-8 shadow-[0_22px_60px_rgba(0,0,0,0.38)]">
-        {/* Background Celestial Artwork */}
-        <img
-          src="/images/dashboard-hero.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1222]/92 via-[#0d1526]/68 to-transparent"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-[10px] font-bold tracking-[0.2em] text-[#d8ad68] uppercase">
-              YOUR PROFESSIONAL ASTROLOGY DESK
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/15 bg-[#0b1222]/75 backdrop-blur-md px-3 py-1.5 text-[11px] text-[#c7d4e8]">
-              <Clock className="w-3.5 h-3.5 text-[#d8ad68]" />
-              <span>22 December 2026</span>
-            </div>
-          </div>
-
-          <div className="max-w-xl">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#f6f8fd] mb-2 tracking-tight">
-              Insight begins with a precise chart.
-            </h1>
-            <p className="text-xs sm:text-[13px] text-[#c2cde0] leading-relaxed mb-5">
-              Explore classical Jaimini principles, evaluate life-event indications, and prepare structured consultation reports from one connected workspace.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => navigate('/clients/birth-details')}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f0d39b] to-[#c99a57] px-4 py-2.5 text-xs font-bold text-[#171923] shadow-[0_8px_20px_rgba(210,164,91,0.28)] hover:-translate-y-0.5 transition-all"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Create a Horoscope
-              </button>
-              <button
-                onClick={() => navigate('/clients/new')}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/70 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#edf2fb] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
-              >
-                Add New Client
-              </button>
-              <button
-                onClick={() => navigate('/jaimini')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/60 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#d4deed] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
-              >
-                Explore Jaimini
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
+      <div className="relative pt-3">
+        {/* Centered Title Straddling Top Border */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full border border-[#d8ad68]/35 bg-[#0e1726] px-4 py-1 text-[10px] font-bold tracking-[0.2em] text-[#f0d39b] uppercase shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+          YOUR PROFESSIONAL ASTROLOGY DESK
         </div>
-      </section>
+
+        <section className="relative overflow-hidden rounded-2xl border border-[#d8ad68]/30 bg-[#0d1526] pt-8 pb-7 px-6 sm:px-8 shadow-[0_22px_60px_rgba(0,0,0,0.38)]">
+          {/* Background Celestial Artwork */}
+          <img
+            src="/images/dashboard-hero.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1222]/92 via-[#0d1526]/68 to-transparent"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <div className="flex justify-end">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/15 bg-[#0b1222]/75 backdrop-blur-md px-3 py-1.5 text-[11px] text-[#c7d4e8]">
+                <Clock className="w-3.5 h-3.5 text-[#d8ad68]" />
+                <span>22 December 2026</span>
+              </div>
+            </div>
+
+            <div className="max-w-xl">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#f6f8fd] mb-2 tracking-tight">
+                Insight begins with a precise chart.
+              </h1>
+              <p className="text-xs sm:text-[13px] text-[#c2cde0] leading-relaxed mb-5">
+                Explore classical Jaimini principles, evaluate life-event indications, and prepare structured consultation reports from one connected workspace.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={() => navigate('/clients/birth-details')}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f0d39b] to-[#c99a57] px-4 py-2.5 text-xs font-bold text-[#171923] shadow-[0_8px_20px_rgba(210,164,91,0.28)] hover:-translate-y-0.5 transition-all"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Create a Horoscope
+                </button>
+                <button
+                  onClick={() => navigate('/clients/new')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/70 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#edf2fb] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
+                >
+                  Add New Client
+                </button>
+                <button
+                  onClick={() => navigate('/jaimini')}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/60 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#d4deed] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
+                >
+                  Explore Jaimini
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* 5 Statistics Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-3.5 gap-y-6 pt-3">
