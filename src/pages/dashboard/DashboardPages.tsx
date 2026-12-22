@@ -61,61 +61,60 @@ export function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      {/* Welcome Row */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[#d8ad68] uppercase mb-2">
-            CELESTIAL WORKSPACE · PRACTICE OVERVIEW
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#edf2fb]">
-            Good morning, Astrologer.
-          </h1>
-          <p className="text-xs text-[#91a0b8] mt-1.5">
-            A clear view of your consultation practice, Jaimini studies, and recent client activity.
-          </p>
-        </div>
-        <div className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/15 bg-[#111b2b] px-3.5 py-2 text-[11px] text-[#aab7ca] self-start sm:self-auto">
-          <Clock className="w-3.5 h-3.5 text-[#d8ad68]" />
-          <span>22 December 2026</span>
-        </div>
-      </div>
-
       {/* Hero Card */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#d8ad68]/25 bg-gradient-to-br from-[#1d2a40] via-[#172236] to-[#211e2a] p-6 sm:p-7 shadow-[0_22px_60px_rgba(0,0,0,0.3)]">
-        <div className="pointer-events-none absolute right-8 -top-10 text-[180px] leading-none text-[#ebc587]/[0.06] select-none">
-          ✧
-        </div>
-        <div className="relative z-10 max-w-2xl">
-          <div className="text-[10px] font-bold tracking-[0.2em] text-[#d8ad68] uppercase mb-2">
-            YOUR PROFESSIONAL ASTROLOGY DESK
+      <section className="relative overflow-hidden rounded-2xl border border-[#d8ad68]/30 bg-[#0d1526] p-6 sm:p-8 shadow-[0_22px_60px_rgba(0,0,0,0.38)]">
+        {/* Background Celestial Artwork */}
+        <img
+          src="/images/dashboard-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1222]/92 via-[#0d1526]/68 to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="text-[10px] font-bold tracking-[0.2em] text-[#d8ad68] uppercase">
+              YOUR PROFESSIONAL ASTROLOGY DESK
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/15 bg-[#0b1222]/75 backdrop-blur-md px-3 py-1.5 text-[11px] text-[#c7d4e8]">
+              <Clock className="w-3.5 h-3.5 text-[#d8ad68]" />
+              <span>22 December 2026</span>
+            </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#edf2fb] mb-2">
-            Insight begins with a precise chart.
-          </h2>
-          <p className="text-xs text-[#aab8ce] leading-relaxed mb-5">
-            Explore classical Jaimini principles, evaluate life-event indications, and prepare structured consultation reports from one connected workspace.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => navigate('/clients/birth-details')}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f0d39b] to-[#c99a57] px-4 py-2.5 text-xs font-bold text-[#171923] shadow-[0_8px_20px_rgba(210,164,91,0.25)] hover:-translate-y-0.5 transition-all"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Create a Horoscope
-            </button>
-            <button
-              onClick={() => navigate('/clients/new')}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/20 bg-[#111b2b]/60 px-4 py-2.5 text-xs font-semibold text-[#edf2fb] hover:border-[#d8ad68]/50 hover:text-[#f0d39b] transition-all"
-            >
-              Add New Client
-            </button>
-            <button
-              onClick={() => navigate('/jaimini')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#b1c2de]/20 px-4 py-2.5 text-xs font-semibold text-[#d4deed] hover:border-[#d8ad68]/50 hover:text-[#f0d39b] transition-all"
-            >
-              Explore Jaimini
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+
+          <div className="max-w-xl">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#f6f8fd] mb-2 tracking-tight">
+              Insight begins with a precise chart.
+            </h1>
+            <p className="text-xs sm:text-[13px] text-[#c2cde0] leading-relaxed mb-5">
+              Explore classical Jaimini principles, evaluate life-event indications, and prepare structured consultation reports from one connected workspace.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => navigate('/clients/birth-details')}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f0d39b] to-[#c99a57] px-4 py-2.5 text-xs font-bold text-[#171923] shadow-[0_8px_20px_rgba(210,164,91,0.28)] hover:-translate-y-0.5 transition-all"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Create a Horoscope
+              </button>
+              <button
+                onClick={() => navigate('/clients/new')}
+                className="inline-flex items-center gap-2 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/70 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#edf2fb] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
+              >
+                Add New Client
+              </button>
+              <button
+                onClick={() => navigate('/jaimini')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#b1c2de]/25 bg-[#0e1628]/60 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-[#d4deed] hover:border-[#d8ad68]/55 hover:text-[#f0d39b] transition-all"
+              >
+                Explore Jaimini
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
