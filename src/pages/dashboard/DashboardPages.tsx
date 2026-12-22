@@ -120,22 +120,26 @@ export function DashboardOverviewPage() {
       </section>
 
       {/* 5 Statistics Cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-3.5 gap-y-6 pt-3">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
             <button
               key={s.label}
               onClick={() => navigate(s.path)}
-              className="text-left rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#162133] to-[#0f1827] p-4 hover:border-[#d8ad68]/40 hover:-translate-y-0.5 transition-all shadow-lg"
+              className="group relative text-left rounded-2xl border border-[#b1c2de]/18 bg-gradient-to-br from-[#162133] to-[#0f1827] pt-6 pb-4 px-4 hover:border-[#d8ad68]/50 hover:-translate-y-0.5 transition-all shadow-lg"
             >
-              <div className="flex items-center justify-between text-[11px] text-[#91a0b8]">
-                <span>{s.label}</span>
-                <span className="w-7 h-7 rounded-lg bg-[#26344a] grid place-items-center text-[#f0d39b]">
-                  <Icon className="w-3.5 h-3.5" />
-                </span>
-              </div>
-              <div className="font-heading text-2xl font-bold text-[#edf2fb] mt-3 mb-1">
+              {/* Title straddling top-left border */}
+              <span className="absolute -top-3 left-3.5 rounded-full border border-[#d8ad68]/25 bg-[#0e1726] px-2.5 py-0.5 text-[11px] font-semibold text-[#c9d4e6] group-hover:text-[#f0d39b] group-hover:border-[#d8ad68]/50 transition-colors">
+                {s.label}
+              </span>
+
+              {/* Icon straddling top-right border */}
+              <span className="absolute -top-4 right-3.5 w-8 h-8 rounded-xl border border-[#d8ad68]/30 bg-gradient-to-br from-[#283854] to-[#172338] grid place-items-center text-[#f0d39b] shadow-[0_6px_16px_rgba(0,0,0,0.45)] group-hover:border-[#d8ad68]/65 transition-colors">
+                <Icon className="w-3.5 h-3.5" />
+              </span>
+
+              <div className="font-heading text-2xl font-bold text-[#edf2fb] mt-1 mb-1">
                 {s.value}
               </div>
               <div className="text-[10px] text-[#8293aa]">{s.foot}</div>
@@ -146,67 +150,65 @@ export function DashboardOverviewPage() {
 
       {/* Astrology Module Shortcuts */}
       <div>
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-5">
           <h3 className="text-sm font-bold text-[#edf2fb]">Astrology Engines & Shortcuts</h3>
           <span className="text-[11px] text-[#91a0b8]">Select a dedicated workspace</span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div
-            onClick={() => navigate('/jaimini')}
-            className="cursor-pointer rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#152136] to-[#101a2b] p-5 hover:border-[#d8ad68]/40 hover:-translate-y-0.5 transition-all"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#37415a] to-[#202c42] grid place-items-center text-[#f0d39b]">
-                <MoonStar className="w-4 h-4" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-[#edf2fb]">Jaimini Astrology</h4>
-                <p className="text-[10px] text-[#91a0b8]">Classical sign-based analysis</p>
-              </div>
-            </div>
-            <p className="text-[11px] text-[#9cabc0] leading-relaxed mb-3">
-              Explore Chara Karakas, Karakamsha, Arudha Padas, Rashi Drishti, and Jaimini Dasha systems.
-            </p>
-            <span className="text-[11px] font-semibold text-[#f0d39b]">Open Jaimini workspace ↗</span>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-6 pt-2">
+          {[
+            {
+              title: 'Jaimini Astrology',
+              subtitle: 'Classical sign-based analysis',
+              description:
+                'Explore Chara Karakas, Karakamsha, Arudha Padas, Rashi Drishti, and Jaimini Dasha systems.',
+              cta: 'Open Jaimini workspace ↗',
+              path: '/jaimini',
+              icon: MoonStar,
+            },
+            {
+              title: 'Predictive Astrology',
+              subtitle: 'Life-event & timing modules',
+              description:
+                'Evaluate marriage, career, wealth, education, property, foreign settlement, and transit timing.',
+              cta: 'Open predictive workspace ↗',
+              path: '/predictive',
+              icon: Compass,
+            },
+            {
+              title: 'Reports & Documents',
+              subtitle: 'Consultation-ready output',
+              description:
+                'Assemble Jaimini, Predictive, or Complete Horoscope dossiers with print and PDF export previews.',
+              cta: 'Explore reports ↗',
+              path: '/reports/complete',
+              icon: FileText,
+            },
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.title}
+                onClick={() => navigate(card.path)}
+                className="group relative cursor-pointer rounded-2xl border border-[#b1c2de]/18 bg-gradient-to-br from-[#152136] to-[#101a2b] pt-7 pb-5 px-5 hover:border-[#d8ad68]/50 hover:-translate-y-0.5 transition-all shadow-lg"
+              >
+                {/* Icon straddling top-left border */}
+                <div className="absolute -top-4 left-4 w-9 h-9 rounded-xl border border-[#d8ad68]/35 bg-gradient-to-br from-[#37415a] to-[#1b273d] grid place-items-center text-[#f0d39b] shadow-[0_6px_18px_rgba(0,0,0,0.5)] group-hover:border-[#d8ad68]/70 transition-colors">
+                  <Icon className="w-4 h-4" />
+                </div>
 
-          <div
-            onClick={() => navigate('/predictive')}
-            className="cursor-pointer rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#152136] to-[#101a2b] p-5 hover:border-[#d8ad68]/40 hover:-translate-y-0.5 transition-all"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#37415a] to-[#202c42] grid place-items-center text-[#f0d39b]">
-                <Compass className="w-4 h-4" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-[#edf2fb]">Predictive Astrology</h4>
-                <p className="text-[10px] text-[#91a0b8]">Life-event & timing modules</p>
-              </div>
-            </div>
-            <p className="text-[11px] text-[#9cabc0] leading-relaxed mb-3">
-              Evaluate marriage, career, wealth, education, property, foreign settlement, and transit timing.
-            </p>
-            <span className="text-[11px] font-semibold text-[#f0d39b]">Open predictive workspace ↗</span>
-          </div>
+                {/* Title straddling top border next to icon */}
+                <h4 className="absolute -top-3 left-16 rounded-full border border-[#d8ad68]/28 bg-[#0f1829] px-3 py-0.5 text-xs font-bold text-[#edf2fb] group-hover:text-[#f0d39b] group-hover:border-[#d8ad68]/55 transition-colors">
+                  {card.title}
+                </h4>
 
-          <div
-            onClick={() => navigate('/reports/complete')}
-            className="cursor-pointer rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#152136] to-[#101a2b] p-5 hover:border-[#d8ad68]/40 hover:-translate-y-0.5 transition-all"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#37415a] to-[#202c42] grid place-items-center text-[#f0d39b]">
-                <FileText className="w-4 h-4" />
+                <p className="text-[11px] font-medium text-[#d8ad68]/90 mb-2">{card.subtitle}</p>
+                <p className="text-[11px] text-[#9cabc0] leading-relaxed mb-3.5">
+                  {card.description}
+                </p>
+                <span className="text-[11px] font-semibold text-[#f0d39b]">{card.cta}</span>
               </div>
-              <div>
-                <h4 className="text-xs font-bold text-[#edf2fb]">Reports & Documents</h4>
-                <p className="text-[10px] text-[#91a0b8]">Consultation-ready output</p>
-              </div>
-            </div>
-            <p className="text-[11px] text-[#9cabc0] leading-relaxed mb-3">
-              Assemble Jaimini, Predictive, or Complete Horoscope dossiers with print and PDF export previews.
-            </p>
-            <span className="text-[11px] font-semibold text-[#f0d39b]">Explore reports ↗</span>
-          </div>
+            );
+          })}
         </div>
       </div>
 
