@@ -217,18 +217,19 @@ export function DashboardOverviewPage() {
       </div>
 
       {/* Lower Grid: Recent Clients + Activity Timeline */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#152136] to-[#101a2b] overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-            <h3 className="text-xs font-bold text-[#edf2fb]">Recent Client Horoscopes</h3>
-            <button
-              onClick={() => navigate('/dashboard/recent-clients')}
-              className="text-[11px] text-[#d8ad68] hover:underline"
-            >
-              View all →
-            </button>
-          </div>
-          <div className="overflow-x-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-4 gap-y-6 pt-3">
+        <div className="lg:col-span-7 relative rounded-2xl border border-[#b1c2de]/18 bg-gradient-to-br from-[#152136] to-[#101a2b] pt-5 shadow-lg">
+          <h3 className="absolute -top-3 left-4 z-10 rounded-full border border-[#d8ad68]/28 bg-[#0f1829] px-3 py-0.5 text-xs font-bold text-[#edf2fb]">
+            Recent Client Horoscopes
+          </h3>
+          <button
+            onClick={() => navigate('/dashboard/recent-clients')}
+            className="absolute -top-3 right-4 z-10 rounded-full border border-[#d8ad68]/28 bg-[#0f1829] px-3 py-0.5 text-[11px] font-semibold text-[#d8ad68] hover:border-[#d8ad68]/60 hover:text-[#f0d39b] transition-colors"
+          >
+            View all →
+          </button>
+
+          <div className="overflow-x-auto rounded-b-2xl">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-[10px] text-[#71819a] border-b border-white/[0.06]">
@@ -261,16 +262,16 @@ export function DashboardOverviewPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl border border-[#b1c2de]/12 bg-gradient-to-br from-[#152136] to-[#101a2b] p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-bold text-[#edf2fb]">Activity Timeline</h3>
-            <button
-              onClick={() => navigate('/dashboard/recent-calculations')}
-              className="text-[11px] text-[#d8ad68] hover:underline"
-            >
-              Calculations →
-            </button>
-          </div>
+        <div className="lg:col-span-5 relative rounded-2xl border border-[#b1c2de]/18 bg-gradient-to-br from-[#152136] to-[#101a2b] pt-6 pb-4 px-5 shadow-lg">
+          <h3 className="absolute -top-3 left-4 z-10 rounded-full border border-[#d8ad68]/28 bg-[#0f1829] px-3 py-0.5 text-xs font-bold text-[#edf2fb]">
+            Activity Timeline
+          </h3>
+          <button
+            onClick={() => navigate('/dashboard/recent-calculations')}
+            className="absolute -top-3 right-4 z-10 rounded-full border border-[#d8ad68]/28 bg-[#0f1829] px-3 py-0.5 text-[11px] font-semibold text-[#d8ad68] hover:border-[#d8ad68]/60 hover:text-[#f0d39b] transition-colors"
+          >
+            Calculations →
+          </button>
           <div className="divide-y divide-white/[0.06]">
             {analyses.slice(0, 4).map((item) => (
               <div key={item.id} className="py-3 flex items-start gap-3">
