@@ -106,19 +106,18 @@ export function LoginPage() {
           fetchPriority="high"
           decoding="async"
           onLoad={() => setBgLoaded(true)}
-          className={`h-full w-full object-cover object-center scale-[1.02] transition-opacity duration-700 ${
+          className={`h-full w-full object-cover object-center scale-[1.01] brightness-[1.06] contrast-[1.03] transition-opacity duration-500 ${
             bgLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
 
-        {/* Midnight Navy & Cosmic Purple readability overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050814]/92 via-[#090e22]/70 to-[#060916]/88" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050814]/90 via-transparent to-[#070a18]/70" />
+        {/* Light Midnight Navy readability veil so the cosmic artwork stays prominent */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050814]/52 via-[#080c1f]/18 to-[#050814]/42" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050814]/48 via-transparent to-transparent" />
 
         {/* Soft ambient celestial glows */}
-        <div className="absolute -left-24 top-1/4 h-[420px] w-[420px] rounded-full bg-[#d8ad68]/[0.10] blur-[120px]" />
-        <div className="absolute right-0 top-10 h-[380px] w-[380px] rounded-full bg-[#6d4aff]/[0.11] blur-[130px]" />
-        <div className="absolute right-1/4 bottom-0 h-[320px] w-[320px] rounded-full bg-[#d8ad68]/[0.08] blur-[110px]" />
+        <div className="absolute -left-24 top-1/4 h-[380px] w-[380px] rounded-full bg-[#d8ad68]/[0.07] blur-[120px]" />
+        <div className="absolute right-0 top-10 h-[340px] w-[340px] rounded-full bg-[#6d4aff]/[0.08] blur-[130px]" />
 
         {/* Delicate celestial geometry / zodiac ring accent */}
         <svg
@@ -192,12 +191,12 @@ export function LoginPage() {
               Professional Astrologer Edition
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.01em] leading-[1.08] text-[#f6f8fd] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.01em] leading-[1.08] text-[#f6f8fd] drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
               Precision Charts,{' '}
               <span className="italic text-[#f0d39b]">Jaimini</span> &amp; Predictive Insight.
             </h1>
 
-            <p className="text-sm sm:text-[15px] text-[#c1cde0] leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-[15px] text-[#dce5f4] leading-relaxed max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
               Enter a serene, studio-grade astrological desk uniting client birth dossiers, Chara Karaka &amp; Dasha timelines, and bespoke consultation reports.
             </p>
           </div>
@@ -209,7 +208,7 @@ export function LoginPage() {
               return (
                 <div
                   key={card.title}
-                  className={`group rounded-2xl border border-[#d8ad68]/18 bg-[#0b1122]/65 backdrop-blur-xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d8ad68]/45 hover:bg-[#101830]/75 ${card.glow}`}
+                  className={`group rounded-2xl border border-[#d8ad68]/24 bg-[#0a1021]/52 backdrop-blur-lg p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d8ad68]/50 hover:bg-[#0f172d]/68 ${card.glow}`}
                 >
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 grid place-items-center transition-colors group-hover:border-[#d8ad68]/35">
@@ -233,7 +232,7 @@ export function LoginPage() {
 
         {/* 3. RIGHT GLASSMORPHIC LOGIN PANEL */}
         <section className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[430px] rounded-3xl border border-[#d8ad68]/32 bg-[#0a1021]/72 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_28px_90px_rgba(0,0,0,0.72),0_0_50px_rgba(216,173,104,0.08)]">
+          <div className="relative w-full max-w-[430px] rounded-3xl border border-[#d8ad68]/35 bg-[#090f20]/60 backdrop-blur-xl p-6 sm:p-8 shadow-[0_28px_90px_rgba(0,0,0,0.65),0_0_50px_rgba(216,173,104,0.10)]">
             {/* Subtle top champagne-gold hairline sheen */}
             <div
               className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#f0d39b]/65 to-transparent"
