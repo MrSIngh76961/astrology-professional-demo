@@ -73,8 +73,8 @@ export function Sidebar({
       )}
 
       <aside
-        className={`no-print fixed lg:sticky top-0 left-0 z-40 h-screen flex flex-col border-r border-[#b1c2de]/12 bg-[#0a101c]/92 backdrop-blur-xl transition-all duration-300 ${
-          collapsed ? 'w-[76px]' : 'w-[276px]'
+        className={`no-print fixed lg:sticky top-0 left-0 z-40 h-screen flex flex-col border-r border-[#b1c2de]/12 bg-[#0a101c]/95 backdrop-blur-xl transition-all duration-300 ${
+          collapsed ? 'w-[76px]' : 'w-[288px]'
         } ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand Header */}
@@ -120,13 +120,13 @@ export function Sidebar({
         </div>
 
         {/* Navigation Groups */}
-        <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-2">
           {sections.map((section) => {
             const groups = NAV_GROUPS.filter((g) => g.section === section);
             return (
-              <div key={section} className="pt-2 first:pt-0">
+              <div key={section} className="pt-2.5 first:pt-0">
                 {!collapsed && (
-                  <div className="px-3 pb-1.5 pt-2 text-[9px] font-bold tracking-[0.18em] text-[#66758e]">
+                  <div className="px-3 pb-2 pt-1.5 text-[10.5px] font-bold tracking-[0.16em] text-[#7c8ea9]">
                     {section}
                   </div>
                 )}
@@ -137,22 +137,22 @@ export function Sidebar({
                   const groupActive = group.items.some((i) => location.pathname === i.path);
 
                   return (
-                    <div key={group.id} className="mb-0.5">
+                    <div key={group.id} className="mb-1">
                       <button
                         onClick={() => toggleGroup(group.id)}
                         title={collapsed ? group.label : undefined}
-                        className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${
+                        className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] font-semibold tracking-[-0.01em] transition-all ${
                           groupActive
-                            ? 'text-[#f0d39b] bg-[#162135]'
-                            : 'text-[#e0e7f2] hover:bg-[#1a2639] hover:text-white'
+                            ? 'text-[#f0d39b] bg-[#162135] shadow-[inset_0_0_0_1px_rgba(216,173,104,0.18)]'
+                            : 'text-[#e5ecf6] hover:bg-[#1a2639] hover:text-white'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0 opacity-90" />
+                        <Icon className="w-[17px] h-[17px] shrink-0 opacity-90" />
                         {!collapsed && (
                           <>
                             <span className="flex-1 truncate">{group.label}</span>
                             <ChevronRight
-                              className={`w-3.5 h-3.5 text-[#74849e] transition-transform duration-200 ${
+                              className={`w-4 h-4 text-[#7d8ea8] transition-transform duration-200 ${
                                 isOpen ? 'rotate-90 text-[#d8ad68]' : ''
                               }`}
                             />
@@ -161,21 +161,32 @@ export function Sidebar({
                       </button>
 
                       {!collapsed && isOpen && (
-                        <div className="mt-1 ml-4 pl-3 border-l border-[#b1c2de]/10 space-y-0.5">
+                        <div className="mt-1.5 mb-2 ml-4 pl-3 border-l border-[#d8ad68]/20 space-y-1">
                           {group.items.map((item) => (
                             <NavLink
                               key={item.path}
                               to={item.path}
                               onClick={onCloseMobile}
                               className={({ isActive }) =>
-                                `block rounded-lg px-2.5 py-1.5 text-[11px] transition-all ${
+                                `group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] leading-snug transition-all ${
                                   isActive
-                                    ? 'bg-gradient-to-r from-[#d8ad68]/20 to-[#d8ad68]/5 text-[#f0d39b] font-semibold shadow-[inset_2px_0_0_#d8ad68]'
-                                    : 'text-[#aab7cb] hover:bg-[#1a2639]/80 hover:text-white hover:translate-x-0.5'
+                                    ? 'bg-gradient-to-r from-[#d8ad68]/20 to-[#d8ad68]/5 text-[#f4daaa] font-semibold shadow-[inset_2px_0_0_#d8ad68]'
+                                    : 'text-[#c7d3e6] font-medium hover:bg-[#1a2639]/85 hover:text-white hover:translate-x-0.5'
                                 }`
                               }
                             >
-                              {item.label}
+                              {({ isActive }) => (
+                                <>
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
+                                      isActive
+                                        ? 'bg-[#f0d39b] shadow-[0_0_8px_rgba(240,211,155,0.8)]'
+                                        : 'bg-[#5c6f8d] group-hover:bg-[#d8ad68]/80'
+                                    }`}
+                                  />
+                                  <span className="truncate">{item.label}</span>
+                                </>
+                              )}
                             </NavLink>
                           ))}
                         </div>
