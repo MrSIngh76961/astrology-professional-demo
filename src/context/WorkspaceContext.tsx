@@ -29,6 +29,7 @@ const STORAGE_KEYS = {
   reports: 'astro_pro_reports_v1',
   settings: 'astro_pro_settings_v1',
   selectedClientId: 'astro_pro_selected_client_v1',
+  auth: 'astro_pro_auth_v1',
 };
 
 function loadFromStorage<T>(key: string, fallback: T): T {
@@ -52,6 +53,9 @@ interface WorkspaceContextValue {
   selectedClientId: string;
   selectedClient: Client | undefined;
   toasts: ToastItem[];
+  isAuthenticated: boolean;
+  login: (email?: string) => void;
+  logout: () => void;
   setSelectedClientId: (id: string) => void;
   notify: (message: string, type?: ToastItem['type']) => void;
   dismissToast: (id: string) => void;
@@ -96,6 +100,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [selectedClientId, setSelectedClientIdState] = useState<string>(() =>
     loadFromStorage(STORAGE_KEYS.selectedClientId, INITIAL_CLIENTS[0]?.id ?? '')
   );
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
+    loadFromStorage(STORAGE_KEYS.auth, false)
+  );
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   useEffect(() => {
@@ -129,6 +136,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.selectedClientId, JSON.stringify(selectedClientId));
   }, [selectedClientId]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify(isAuthenticated));
+  }, [isAuthenticated]);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -321,6 +332,22 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     notify('Demonstration dataset restored to defaults', 'info');
   }, [notify]);
 
+  const login = useCallback(
+    (email?: string) => {
+      if (email && email.trim()) {
+        setSettings((prev) => ({ ...prev, email: email.trim() }));
+      }
+      setIsAuthenticated(true);
+      notify('Welcome back to Astrology Pro Workspace');
+    },
+    [notify]
+  );
+
+  const logout = useCallback(() => {
+    setIsAuthenticated(false);
+    notify('Signed out of workspace', 'info');
+  }, [notify]);
+
   return (
     <WorkspaceContext.Provider
       value={{
@@ -334,6 +361,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         selectedClientId,
         selectedClient,
         toasts,
+        isAuthenticated,
+        login,
+        logout,
         setSelectedClientId,
         notify,
         dismissToast,

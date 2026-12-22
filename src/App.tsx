@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { WorkspaceProvider } from './context/WorkspaceContext';
+import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext';
 import { AppLayout } from './components/layout/AppLayout';
+import { LoginPage } from './pages/auth/LoginPage';
 import {
   DashboardOverviewPage,
   RecentCalculationsPage,
@@ -53,12 +54,24 @@ import {
   UserManagementPage,
 } from './pages/settings/SettingsPages';
 
+function RequireAuth({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useWorkspace();
+  return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+}
+
 export function App() {
   return (
     <WorkspaceProvider>
       <BrowserRouter>
         <Routes>
-          <Route element={<AppLayout />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            element={
+              <RequireAuth>
+                <AppLayout />
+              </RequireAuth>
+            }
+          >
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
             {/* Dashboard */}

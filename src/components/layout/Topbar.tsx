@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   ChevronRight,
+  LogOut,
   Menu,
   Search,
   Settings,
@@ -18,7 +19,7 @@ interface TopbarProps {
 export function Topbar({ onOpenMobileMenu }: TopbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { clients, settings, setSelectedClientId, notify } = useWorkspace();
+  const { clients, settings, setSelectedClientId, notify, logout } = useWorkspace();
 
   const [query, setQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -245,6 +246,18 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
               >
                 <Settings className="w-3.5 h-3.5" />
                 Backup & Restore
+              </button>
+              <div className="my-1 border-t border-white/10" />
+              <button
+                onClick={() => {
+                  setShowProfile(false);
+                  logout();
+                  navigate('/login');
+                }}
+                className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-rose-300 hover:bg-rose-500/10 hover:text-rose-200"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
               </button>
             </div>
           )}
