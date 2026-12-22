@@ -32,6 +32,46 @@
   h1, h2, h3, h4, .font-heading {
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@keyframes twinkleSlow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkleSlow 5s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: slowOrbit 140s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-orbit-slow,
+  .animate-fade-up {
+    animation: none !important;
+  }
 }
 
 /* Custom subtle scrollbars */
